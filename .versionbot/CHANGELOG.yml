@@ -1,4 +1,22 @@
 - commits:
+    - subject: fix rootLabels resolution on the secureboot case
+      hash: 2e63b11cbf115e65a8891f19b516cd7c3431fdf6
+      body: |
+        rootLabels doesn't resolve the same way on secureboot devices.
+        A LUKS source as /dev/mapper/luks-<uuid> can be a second device node as
+        /dev/dm-N, so we have to check that device numbers match instead of
+        resolving symlinks.
+      footer:
+        Change-type: patch
+        change-type: patch
+        Signed-off-by: Yann CARDAILLAC <yann.cardaillac@balena.io>
+        signed-off-by: Yann CARDAILLAC <yann.cardaillac@balena.io>
+      author: Yann CARDAILLAC
+      nested: []
+  version: 2.0.3
+  title: ""
+  date: 2026-11-30T11:18:00.926Z
+- commits:
     - subject: "runtime: decline a modules tree that resolves outside the image"
       hash: 8e2340e5503395760b61e7cc31f18ee9f71d73c2
       body: |
