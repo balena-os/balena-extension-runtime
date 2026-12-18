@@ -1,5 +1,5 @@
 # Stage 1: build binaries and compile test binaries
-FROM golang:1.22-alpine AS gobuild
+FROM golang:1.22-alpine@sha256:1699c10032ca2582ec89a24a1312d986a3f094aed3d5c1147b19880afe40e052 AS gobuild
 
 RUN apk add --no-cache gcc musl-dev
 
@@ -16,7 +16,7 @@ RUN CGO_ENABLED=0 go test -c -o integration.test ./integration/
 RUN CGO_ENABLED=0 go test -c -o e2e.test ./e2e/
 
 # Stage 2: test image with Docker-in-Docker
-FROM docker:25-dind AS testimage
+FROM docker:25-dind@sha256:b41d0183012e2334aacd4e0b8e339b89246c4fdb7eada6cc86b0355f41328549 AS testimage
 
 RUN apk add --no-cache bash e2fsprogs util-linux
 
