@@ -16,7 +16,7 @@ RUN CGO_ENABLED=0 go test -c -o integration.test ./integration/
 RUN CGO_ENABLED=0 go test -c -o e2e.test ./e2e/
 
 # Stage 2: test image with Docker-in-Docker
-FROM docker:25-dind AS testimage
+FROM docker:29-dind@sha256:2e5afaf0dca61bfd7da2939d4d446772b9fdcd2f9da0d18a4613d4a454dfb30c AS testimage
 
 RUN apk add --no-cache bash e2fsprogs util-linux
 
